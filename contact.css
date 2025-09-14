@@ -1,0 +1,201 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #111;
+    color: #eee;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column; /* ทำให้ footer อยู่ล่าง */
+}
+
+/* ทำให้เนื้อหาหลักดัน footer ลงล่าง */
+main, .content {
+    flex: 1;
+}
+
+/* Navbar */
+header {
+    background: #222;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #ffcc00;
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+.nav-links li a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.nav-links li a:hover,
+.nav-links li a.active {
+    color: #ffcc00;
+}
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* Contact Section */
+.content {
+    max-width: 900px;
+    margin: 80px auto;
+    padding: 20px;
+    background: #1a1a1a;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+    text-align: center;
+}
+.content h1 {
+    color: #ffcc00;
+    margin-bottom: 20px;
+}
+.content h2 {
+    margin-top: 40px;
+    margin-bottom: 10px;
+    color: #ffcc00;
+}
+
+/* Content Section */
+.content {
+    max-width: 900px; /* กรอบไม่เกิน */
+    width: 90%;       /* กรอบเล็กตามหน้าจอเล็ก */
+    margin: 40px auto; /* อยู่กลางหน้า */
+    padding: 20px;
+    background: #1a1a1a;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+    text-align: center;
+    display: block;       /* กรอบยืดตามเนื้อหา */
+    word-wrap: break-word; /* ข้อความไม่ล้น */
+}
+
+/* Contact เฉพาะ */
+.content.contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* การ์ด contact */
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #222;
+    padding: 20px;
+    border-radius: 15px;
+    width: 160px;
+    text-decoration: none;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.contact-card img {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+}
+.contact-card span {
+    font-size: 18px;
+    font-weight: bold;
+}
+.contact-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(255, 204, 0, 0.6);
+}
+
+/* Platform Colors */
+.contact-card.tiktok:hover {
+    background: #010101;
+    color: #ff0050;
+}
+.contact-card.instagram:hover {
+    background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4);
+    color: #fff;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #222;
+    color: #999;
+}
+
+/* Animation */
+.fade-section {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s ease-in-out;
+}
+.fade-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.fade-section.hidden {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #111;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        padding: 20px;
+    }
+    .nav-links.show {
+        display: flex;
+    }
+    .menu-toggle {
+        display: block;
+    }
+    .contact-links {
+        flex-direction: column;
+    }
+    .contact-card {
+        width: 100%;
+    }
+}
